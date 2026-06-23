@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app" role="application">
+      <div class="container">
+        <!-- Top Header Row -->
+        <header class="logo">
+          <img src="./assets/images/logo.svg" alt="Weather App Logo" />
+          <button type="reset" class="reset-btn">Reset</button>
+        </header>
+
+        <div class="app-header">
+          <h1 class="app-title">How's the sky looking today?</h1>
+        </div>
+
+        <!-- Search Form -->
+        <form
+          action="#"
+          method="get"
+          autocomplete="off"
+          novalidate
+          class="form"
+        >
+          <div class="input-wrapper">
+            <input
+              id="city"
+              name="city"
+              class="city-input"
+              type="text"
+              placeholder="Search for a place"
+              inputmode="search"
+              required
+              aria-label="City"
+  
+            />
+            <div class="input-icon">
+              <img
+                src="./assets/images/icon-search.svg"
+                alt=""
+                role="presentation"
+              />
+            </div>
+          </div>
+          <button type="submit" class="btn">
+            <span>Submit</span>
+             <span id="btn-spinner" class="spinner hidden"><img src="./assets/images/icon-loading.svg" alt=""></span>
+          </button>
+        </form>
+
+        <!-- Main Dashboard Wrapper for Side-by-Side Layout -->
+        <div class="app-body">
+          <!-- Left Column: Main Weather Details -->
+          <section class="weather" aria-live="polite">
+            <!-- Top Card Container (Main Temp + City) -->
+            <div class="weather-card" aria-label="Current weather details">
+              <div class="weather-main">
+                <img
+                  src="./assets/images/bg-today-large.svg"
+                  alt=""
+                  role="presentation"
+                />
+
+                <div class="weather-content">
+                  <div class="weather-top-row">
+                    <div class="weather-group">
+                      <div class="location">
+                        <h2 class="city" data-field="city">Lagos, Nigeria</h2>
+                        <p class="condition" data-field="condition">Cloudy</p>
+                      </div>
+                      <div class="date">
+                        <p class="city-date">Thursday, 19th June</p>
+                      </div>
+                    </div>
+
+                    <div class="temp" title="Temperature">
+                      <img
+                        src="./assets/images/icon-sunny.webp"
+                        alt="Temperature indicator"
+                      />
+                      <span class="value" data-field="temp"
+                        ><strong>38</strong></span
+                      >
+                      <span class="unit"><strong>&deg;C</strong></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Separated Current Weather Metrics (4 Boxes Side-by-Side) -->
+            <dl class="details">
+              <div>
+                <dt>Feels like</dt>
+                <dd>
+                  <span data-field="feels-like"><strong>—</strong></span> °C
+                </dd>
+              </div>
+              <div>
+                <dt>Humidity</dt>
+                <dd>
+                  <span data-field="humidity"><strong>—</strong></span> %
+                </dd>
+              </div>
+              <div>
+                <dt>Wind</dt>
+                <dd>
+                  <span data-field="wind"><strong>—</strong></span> km/h
+                </dd>
+              </div>
+              <div>
+                <dt>Precipitation</dt>
+                <dd>
+                  <span data-field="precipitation"><strong>—</strong></span> mm
+                </dd>
+              </div>
+            </dl>
+
+            <!-- 7-Day Forecast (7 Horizontal Card Columns) -->
+            <div class="daily-forecast">
+              <h2 class="daily-title">Daily Forecast</h2>
+              <dl class="daily">
+                <div>
+                  <dt id="day-0">Tue</dt>
+                  <dd>
+                    <img
+                      src="./assets/images/icon-rain.webp"
+                      alt="Rain"
+                      class="forecast-icon"
+                    />
+                    <div class="temps-row">
+                      <span data-field="temp-low"><strong>—</strong></span>
+                      <span data-field="temp-high"><strong>—</strong></span>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt id="day-1">Wed</dt>
+                  <dd>
+                    <img
+                      src="./assets/images/icon-rain.webp"
+                      alt="Rain"
+                      class="forecast-icon"
+                    />
+                    <div class="temps-row">
+                      <span data-field="temp-low"><strong>—</strong></span>
+                      <span data-field="temp-high"><strong>—</strong></span>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt id="day-2">Thu</dt>
+                  <dd>
+                    <img
+                      src="./assets/images/icon-rain.webp"
+                      alt="Rain"
+                      class="forecast-icon"
+                    />
+                    <div class="temps-row">
+                      <span data-field="temp-low"><strong>—</strong></span>
+                      <span data-field="temp-high"><strong>—</strong></span>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt id="day-3">Fri</dt>
+                  <dd>
+                    <img
+                      src="./assets/images/icon-rain.webp"
+                      alt="Rain"
+                      class="forecast-icon"
+                    />
+                    <div class="temps-row">
+                      <span data-field="temp-low"><strong>—</strong></span>
+                      <span data-field="temp-high"><strong>—</strong></span>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt id="day-4">Sat</dt>
+                  <dd>
+                    <img
+                      src="./assets/images/icon-rain.webp"
+                      alt="Rain"
+                      class="forecast-icon"
+                    />
+                    <div class="temps-row">
+                      <span data-field="temp-low"><strong>—</strong></span>
+                      <span data-field="temp-high"><strong>—</strong></span>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt id="day-5">Sun</dt>
+                  <dd>
+                    <img
+                      src="./assets/images/icon-rain.webp"
+                      alt="Rain"
+                      class="forecast-icon"
+                    />
+                    <div class="temps-row">
+                      <span data-field="temp-low"><strong>—</strong></span>
+                      <span data-field="temp-high"><strong>—</strong></span>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt id="day-6">Mon</dt>
+                  <dd>
+                    <img
+                      src="./assets/images/icon-rain.webp"
+                      alt="Rain"
+                      class="forecast-icon"
+                    />
+                    <div class="temps-row">
+                      <span data-field="temp-low"><strong>—</strong></span>
+                      <span data-field="temp-high"><strong>—</strong></span>
+                    </div>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <!-- Right Column: Hourly Display Timeline -->
+          <aside class="display" aria-label="Hourly timeline">
+            <div class="controls">
+              <div class="dropdown-wrapper">
+    <button
+      type="button"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+      aria-label="Select day"
+      id="dropdown-btn"
+    >
+      <span class="selected-day">Tue</span>
+      <img
+        src="./assets/images/icon-dropdown.svg"
+        alt=""
+        class="dropdown-arrow"
+        role="presentation"
+      />
+    </button>
+    
+    <ul class="dropdown-menu" role="listbox" id="dropdown-menu">
+      <li role="option" data-value="Mon">Mon</li>
+      <li role="option" data-value="Tue" aria-selected="true">Tue</li>
+      <li role="option" data-value="Wed">Wed</li>
+      <li role="option" data-value="Thu">Thu</li>
+      <li role="option" data-value="Fri">Fri</li>
+      <li role="option" data-value="Sat">Sat</li>
+      <li role="option" data-value="Sun">Sun</li>
+    </ul>
+  </div>
+  </div>
+              <!-- <button
+                type="button"
+                aria-haspopup="listbox"
+                aria-label="Select day"
+              >
+                Tue
+                <img
+                  src="./assets/images/icon-dropdown.svg"
+                  alt=""
+                  role="presentation"
+                />
+              </button>
+            </div> -->
+
+            <div class="display-time">
+              <!-- <div class="input-cont">
+                <img
+                  src="./assets/images/icon-rain.webp"
+                  alt="Rain condition"
+                  class="display-icon"
+                />
+                <h3 class="display-title">3 PM</h3>
+                <p class="display-subtitle">20°C</p>
+              </div>
+            </div> -->
+          </aside>
+           <p class="error"></p>
+        </div>
+        <!-- End of .app-body -->
+      </div>
+    </div>
+  </body>
+</html>
